@@ -69,6 +69,24 @@ def init_db_command():
     click.echo("Database initialized.")
 
 
+
+@click.command("create-user")
+@click.option("--name", prompt=True)
+@click.option("--email", prompt=True)
+@click.option("--role", type=click.Choice(["resident", "manager"]), prompt=True)
+@click.password_option(confirmation_prompt=True)
+def create_user_command(name, email, role, password):
+    try:
+        user_id = create_user(name, email, password, role)
+    except (ValueError, sqlite3.IntegrityError) as error:
+        raise click.ClickException(
+            "Could not create user. Check the required fields and use a unique email."
+        ) from error
+    click.echo(f"User {user_id} created.")
+
+
+
 def init_app(app):
     app.teardown_appcontext(close_db)
     app.cli.add_command(init_db_command)
+    app.cli.add_command(create_user_command)
