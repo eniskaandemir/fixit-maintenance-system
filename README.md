@@ -82,6 +82,15 @@ python run.py
 
 Open http://127.0.0.1:5000/login and sign in with a locally created account. Residents can select **Create maintenance request** from their account page. If you have an existing database from an earlier version, run `python -m flask --app app init-db` again to create the new request table without deleting existing users. For a stable session key, configure FIXIT_SECRET_KEY in the local environment. The default generated key is suitable for local development and changes when the application restarts. The current setup uses local HTTP only; a deployed version needs HTTPS and secure cookies.
 
+## First working journey
+
+1. Sign in as a resident and create a maintenance request.
+2. Check that the request appears in **My requests** with status New.
+3. Sign out, then sign in as a manager.
+4. Open **Manage requests**, select the submitted request, and inspect its details.
+
+Residents can only see their own requests; managers can see all submitted requests. Status changes, priority changes and filtering are still planned.
+
 Tests:
 ```bash
 pytest

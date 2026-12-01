@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Request Details - FixIt</title></head>
+<body>
+  <h1>{{ item["title"] }}</h1>
+  <dl>
+    <dt>Request ID</dt><dd>{{ item["id"] }}</dd>
+    <dt>Description</dt><dd>{{ item["description"] }}</dd>
+    <dt>Category</dt><dd>{{ item["category"] }}</dd>
+    <dt>Status</dt><dd>{{ item["status"] }}</dd>
+    <dt>Priority</dt><dd>{{ item["priority"] }}</dd>
+    <dt>Created (UTC)</dt><dd>{{ item["created_at"] }}</dd>
+    {% if manager %}<dt>Resident</dt><dd>{{ item["resident_name"] }}</dd>{% endif %}
+  </dl>
+  <p><a href="{{ url_for('maintenance.manager_requests' if manager else 'maintenance.my_requests') }}">Back to requests</a></p>
+</body>
+</html>
