@@ -289,3 +289,46 @@ Before merging each Sprint 1 feature, verify that its acceptance criteria are re
 
 ### Sprint 1 goal
 Deliver the first usable end-to-end maintenance reporting flow: a resident can submit a maintenance request and a property manager can see it.
+
+
+---
+
+## Lab 04 — Sprint 1 planning
+
+Planning date: 1 December 2026.
+
+### Sprint goal
+
+A resident can submit a maintenance request, and a property manager can view the saved request.
+
+### Selected backlog items
+
+| Order | Issue | Planned outcome | Rough effort |
+| --- | --- | --- | --- |
+| 1 | [#1 Authentication and user roles](https://github.com/eniskaandemir/fixit-maintenance-system/issues/1) | Define permissions and support a minimal sign-in flow for both roles. | 2–3 hours |
+| 2 | [#2 Create maintenance request](https://github.com/eniskaandemir/fixit-maintenance-system/issues/2) | A resident submits a valid request; it is saved with status New. | 2–3 hours |
+| 3 | [#4 Manager request list](https://github.com/eniskaandemir/fixit-maintenance-system/issues/4) | A manager can view the saved request and its details. | 1–2 hours |
+| 4 | [#3 Resident request list](https://github.com/eniskaandemir/fixit-maintenance-system/issues/3) | A resident can confirm that their request was saved and view only their own requests. | 1–2 hours |
+
+Authentication and permissions come first because both sides of the journey depend on them. Request creation and the manager list deliver the main user outcome. The resident list is included because the existing create-request acceptance criteria require the request to appear there.
+
+Capacity assumption: one contributor, with a provisional planning range of 6–10 hours including implementation, testing, self-review and integration. This is an estimate, not recorded time spent or confirmed availability. Reassess the scope if available time is insufficient.
+
+The next candidate, [#5 Update request status](https://github.com/eniskaandemir/fixit-maintenance-system/issues/5), remains in the product backlog alongside priority, filtering, and other unfinished work. Do not mark an incomplete item Done.
+
+### Planned vertical slice and review
+
+Use a minimal browser interface, Flask domain behavior and SQLite persistence. The review should demonstrate:
+
+- Sign in as a resident and submit a request with title, description and category.
+- Confirm that the request is stored with status New and appears in the resident's own list.
+- Sign in as a property manager and open the submitted request.
+- Show that missing required fields are rejected, and that residents cannot access manager-only pages or another resident's private requests.
+
+### Implementation and quality plan
+
+Use issue-linked branches and pull requests. Check existing acceptance criteria before merge, add automated tests for the successful journey and relevant failure cases, and verify CI. Record actual review evidence; self-review is not peer approval.
+
+### Progress and feedback
+
+Planning only at this stage. Implementation, merged PRs, feature test results and stakeholder feedback are pending. Record actual evidence and any unfinished work here as Sprint 1 progresses. Seek feedback from a real stakeholder once the increment is runnable.
