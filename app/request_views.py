@@ -1,0 +1,40 @@
+from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
+
+from .auth import check_csrf, csrf_token
+from .maintenance import CATEGORIES, create_maintenance_request
+from .roles import can_create_request
+
+
+bp = Blueprint("maintenance", __name__, url_prefix="/requests")
+
+
+@bp.route("/new", methods=["GET", "POST"])
+def new_request():
+    if g.user is None:
+        return redirect(url_for("auth.login"))
+    if not can_create_request(g.user["role"]):
+        abort(403)
+
+    values = {"title": "", "description": "", "category": ""}
+    error = None
+
+    if request.method == "POST":
+        check_csrf()
+        values = {field: request.form.get(field, "") for field in values}
+        try:
+            request_id = create_maintenance_request(g.user["id"], **values)
+        except ValueError as exc:
+            error = str(exc)
+        except PermissionError:
+            abort(403)
+        else:
+            flash(f"Maintenance request #{request_id} was submitted successfully.")
+            return redirect(url_for("auth.account"))
+
+    return render_template(
+        "request_form.html",
+        categories=CATEGORIES,
+        values=values,
+        error=error,
+        csrf_token=csrf_token(),
+    ), (400 if error else 200)
