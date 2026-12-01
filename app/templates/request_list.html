@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Maintenance Requests - FixIt</title></head>
+<body>
+  <h1>{{ "Submitted requests" if manager else "My requests" }}</h1>
+  <p><a href="{{ url_for('auth.account') }}">Account</a></p>
+  {% if not manager %}<p><a href="{{ url_for('maintenance.new_request') }}">Create maintenance request</a></p>{% endif %}
+  {% for message in get_flashed_messages() %}
+    <p role="status">{{ message }}</p>
+  {% endfor %}
+  {% if items %}
+  <table>
+    <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Created (UTC)</th>{% if manager %}<th>Resident</th>{% endif %}</tr></thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td><a href="{{ url_for('maintenance.request_details', request_id=item['id']) }}">{{ item["title"] }}</a></td>
+        <td>{{ item["category"] }}</td>
+        <td>{{ item["status"] }}</td>
+        <td>{{ item["created_at"] }}</td>
+        {% if manager %}<td>{{ item["resident_name"] }}</td>{% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p>No maintenance requests yet.</p>
+  {% endif %}
+</body>
+</html>

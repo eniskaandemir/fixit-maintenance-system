@@ -10,6 +10,9 @@
   {% endfor %}
   {% if user["role"] == "resident" %}
     <p><a href="{{ url_for('maintenance.new_request') }}">Create maintenance request</a></p>
+    <p><a href="{{ url_for('maintenance.my_requests') }}">My requests</a></p>
+  {% elif user["role"] == "manager" %}
+    <p><a href="{{ url_for('maintenance.manager_requests') }}">Manage requests</a></p>
   {% endif %}
   <form method="post" action="{{ url_for('auth.logout') }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
