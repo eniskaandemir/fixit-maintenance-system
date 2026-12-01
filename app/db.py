@@ -30,6 +30,19 @@ def init_db():
             password_hash TEXT NOT NULL,
             role TEXT NOT NULL CHECK (role IN ('resident', 'manager'))
         );
+        CREATE TABLE IF NOT EXISTS maintenance_requests (
+            id INTEGER PRIMARY KEY,
+            resident_id INTEGER NOT NULL REFERENCES users(id),
+            title TEXT NOT NULL CHECK (length(trim(title)) > 0),
+            description TEXT NOT NULL CHECK (length(trim(description)) > 0),
+            category TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'New'
+                CHECK (status IN ('New', 'Assigned', 'In Progress', 'Resolved')),
+            priority TEXT NOT NULL DEFAULT 'Medium'
+                CHECK (priority IN ('Low', 'Medium', 'High', 'Urgent')),
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
     """)
 
 
