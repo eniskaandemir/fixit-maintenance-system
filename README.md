@@ -66,10 +66,21 @@ Install:
 pip install -r requirements.txt
 ```
 
+Initialize the local database and create one resident and one manager (the CLI prompts for passwords; do not commit credentials):
+
+```bash
+python -m flask --app app init-db
+python -m flask --app app create-user --role resident
+python -m flask --app app create-user --role manager
+```
+
 Run:
+
 ```bash
 python run.py
 ```
+
+Open http://127.0.0.1:5000/login and sign in with a locally created account. For a stable session key, configure FIXIT_SECRET_KEY in the local environment. The default generated key is suitable for local development and changes when the application restarts. The current setup uses local HTTP only; a deployed version needs HTTPS and secure cookies.
 
 Tests:
 ```bash
