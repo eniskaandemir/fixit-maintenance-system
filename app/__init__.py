@@ -4,7 +4,7 @@ from pathlib import Path
 
 from flask import Flask
 
-from . import auth, db
+from . import auth, db, request_views
 
 
 def create_app(test_config=None):
@@ -21,6 +21,7 @@ def create_app(test_config=None):
     Path(app.instance_path).mkdir(parents=True, exist_ok=True)
     db.init_app(app)
     app.register_blueprint(auth.bp)
+    app.register_blueprint(request_views.bp)
 
     @app.get("/")
     def home():
