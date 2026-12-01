@@ -332,3 +332,36 @@ Use issue-linked branches and pull requests. Check existing acceptance criteria 
 ### Progress and feedback
 
 Planning only at this stage. Implementation, merged PRs, feature test results and stakeholder feedback are pending. Record actual evidence and any unfinished work here as Sprint 1 progresses. Seek feedback from a real stakeholder once the increment is runnable.
+
+
+### Lab 04 implementation evidence
+
+| Issue | Outcome | Merged pull request | CI |
+| --- | --- | --- | --- |
+| [#1 Authentication and user roles](https://github.com/eniskaandemir/fixit-maintenance-system/issues/1) | Session login/logout, role definitions and hashed password storage | [#12](https://github.com/eniskaandemir/fixit-maintenance-system/pull/12) | [Passed](https://github.com/eniskaandemir/fixit-maintenance-system/actions/runs/46700758884) |
+| [#2 Create maintenance request](https://github.com/eniskaandemir/fixit-maintenance-system/issues/2) | Resident-only form, validation and SQLite persistence | [#13](https://github.com/eniskaandemir/fixit-maintenance-system/pull/13) | [Passed](https://github.com/eniskaandemir/fixit-maintenance-system/actions/runs/46703391974) |
+| [#4 Manager request list](https://github.com/eniskaandemir/fixit-maintenance-system/issues/4) | Manager list and request details | [#14](https://github.com/eniskaandemir/fixit-maintenance-system/pull/14) | [Passed](https://github.com/eniskaandemir/fixit-maintenance-system/actions/runs/46705664459) |
+| [#3 Resident request list](https://github.com/eniskaandemir/fixit-maintenance-system/issues/3) | Owner-filtered request list and private details | [#14](https://github.com/eniskaandemir/fixit-maintenance-system/pull/14) | [Passed](https://github.com/eniskaandemir/fixit-maintenance-system/actions/runs/46705664459) |
+
+The two request-list stories were integrated in one pull request because they share the same retrieval logic, detail page and authorization rules.
+
+### First vertical slice
+
+The automated integration test signs in a resident, submits a request, verifies the saved request and its initial status New, and checks that a manager can see and open it. It also checks that another resident cannot view it. This connects the HTML interface, Flask application behavior and SQLite persistence.
+
+Test evidence:
+- [Authentication tests](https://github.com/eniskaandemir/fixit-maintenance-system/blob/main/tests/test_auth.py)
+- [Request submission tests](https://github.com/eniskaandemir/fixit-maintenance-system/blob/main/tests/test_requests.py)
+- [Request list and vertical slice tests](https://github.com/eniskaandemir/fixit-maintenance-system/blob/main/tests/test_request_lists.py)
+
+All three feature PR CI runs passed before merge. The PR descriptions record technical inspection; independent peer review has not been performed.
+
+### Demo and feedback
+
+The first increment is available on main. The [README](https://github.com/eniskaandemir/fixit-maintenance-system/blob/main/README.md) contains the reproduction and demo steps.
+
+Stakeholder demonstration and feedback: pending a real session with a potential user or stakeholder. Automated tests are evidence of behavior, not a substitute for user feedback.
+
+### Remaining work
+
+Status updates (#5), priority updates (#6) and filtering (#7) remain in the backlog. The full Sprint 1 review, retrospective and milestone record will be completed after the remaining Sprint 1 laboratory work. No stakeholder feedback or independent peer review is claimed.
