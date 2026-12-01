@@ -80,7 +80,7 @@ Run:
 python run.py
 ```
 
-Open http://127.0.0.1:5000/login and sign in with a locally created account. For a stable session key, configure FIXIT_SECRET_KEY in the local environment. The default generated key is suitable for local development and changes when the application restarts. The current setup uses local HTTP only; a deployed version needs HTTPS and secure cookies.
+Open http://127.0.0.1:5000/login and sign in with a locally created account. Residents can select **Create maintenance request** from their account page. If you have an existing database from an earlier version, run `python -m flask --app app init-db` again to create the new request table without deleting existing users. For a stable session key, configure FIXIT_SECRET_KEY in the local environment. The default generated key is suitable for local development and changes when the application restarts. The current setup uses local HTTP only; a deployed version needs HTTPS and secure cookies.
 
 Tests:
 ```bash
