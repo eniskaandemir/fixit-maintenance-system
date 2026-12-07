@@ -12,6 +12,21 @@
     <dt>Created (UTC)</dt><dd>{{ item["created_at"] }}</dd>
     {% if manager %}<dt>Resident</dt><dd>{{ item["resident_name"] }}</dd>{% endif %}
   </dl>
+  {% for message in get_flashed_messages() %}
+    <p role="status">{{ message }}</p>
+  {% endfor %}
+  {% if manager %}
+  <form method="post" action="{{ url_for('maintenance.change_status', request_id=item['id']) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="status">Update status</label>
+    <select id="status" name="status">
+      {% for status in statuses %}
+        <option value="{{ status }}"{% if item['status'] == status %} selected{% endif %}>{{ status }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Save status</button>
+  </form>
+  {% endif %}
   <p><a href="{{ url_for('maintenance.manager_requests' if manager else 'maintenance.my_requests') }}">Back to requests</a></p>
 </body>
 </html>
