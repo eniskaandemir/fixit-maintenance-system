@@ -399,3 +399,67 @@ This project is currently individual. Reviewing a teammate's pull request and re
 ### Current outcome and remaining work
 
 Issue #5 is implemented and merged. Automated tests verify status persistence, resident visibility, invalid inputs, access restrictions, CSRF and missing requests. A manual browser check of the new feature is still pending. Issues #6 and #7 remain in the backlog. The full Sprint 1 review and retrospective will be completed after Lab 06.
+
+
+---
+
+## Lab 06 — Sprint 1 review and retrospective
+
+### Sprint review
+
+The Sprint 1 goal was to deliver a working resident-to-manager maintenance reporting flow. The goal was achieved, and the status-update story was added during Lab 05. The application was run locally on Windows and the resident and manager journeys were manually checked.
+
+| Completed story | Acceptance criteria evidence | Merged PR |
+| --- | --- | --- |
+| [#1 Authentication and user roles](https://github.com/eniskaandemir/fixit-maintenance-system/issues/1) | Resident and manager accounts, role-specific access, documented session authentication and security assumptions; authentication and permission tests. | [#12](https://github.com/eniskaandemir/fixit-maintenance-system/pull/12) |
+| [#2 Create maintenance request](https://github.com/eniskaandemir/fixit-maintenance-system/issues/2) | A resident submitted a plumbing request; title, description, category, initial status New and creation timestamp were recorded. Invalid input is covered by automated tests. | [#13](https://github.com/eniskaandemir/fixit-maintenance-system/pull/13) |
+| [#3 Resident request list](https://github.com/eniskaandemir/fixit-maintenance-system/issues/3) | The submitted request appeared in My requests with title, category, status and creation date. Cross-resident privacy is covered by automated tests. | [#14](https://github.com/eniskaandemir/fixit-maintenance-system/pull/14) |
+| [#4 Manager request list](https://github.com/eniskaandemir/fixit-maintenance-system/issues/4) | The manager opened the same submitted request and its details. Manager-only access is covered by automated tests. | [#14](https://github.com/eniskaandemir/fixit-maintenance-system/pull/14) |
+| [#5 Update request status](https://github.com/eniskaandemir/fixit-maintenance-system/issues/5) | The manager changed the request from New to In Progress; the resident subsequently saw In Progress. Persistence, invalid status values, unauthorized access and CSRF are covered by automated tests. | [#15](https://github.com/eniskaandemir/fixit-maintenance-system/pull/15) |
+
+Verification: 34 tests passed in the local Windows test run. The [refactor CI](https://github.com/eniskaandemir/fixit-maintenance-system/actions/runs/47873501326) and [main branch CI](https://github.com/eniskaandemir/fixit-maintenance-system/actions/runs/47874799196) passed. The [README](https://github.com/eniskaandemir/fixit-maintenance-system/blob/main/README.md) contains the reproduction steps.
+
+### Feedback and updated product backlog
+
+The manual walkthrough confirmed that the resident-to-manager workflow and status visibility work. This was an internal functional check, not an external stakeholder review. The interface remains basic HTML, and independent stakeholder feedback has not yet been collected. No stakeholder opinion is attributed or invented.
+
+The remaining items were refined using the implemented workflow, value and dependency. Both remain open in the same backlog:
+
+| Order | Issue | Reason |
+| --- | --- | --- |
+| 1 | [#6 Set request priority](https://github.com/eniskaandemir/fixit-maintenance-system/issues/6) | Enables managers to distinguish urgent maintenance work; creates useful priority data before filtering. |
+| 2 | [#7 Filter maintenance requests](https://github.com/eniskaandemir/fixit-maintenance-system/issues/7) | Makes larger request lists easier to navigate once meaningful priority values can be assigned. |
+
+Acceptance criteria were added to both issues. This is a provisional ordering based on internal inspection; revisit it when actual stakeholder feedback is received. Neither feature is claimed as delivered in Sprint 1.
+
+### Flow inspection
+
+The GitHub issue records show five completed Sprint 1 stories (#1–#5), two open backlog stories (#6–#7), and two completed Sprint 0 tasks (#8 and #10). Sprint 1 throughput is five completed stories over the iteration; it is not a measure of individual productivity.
+
+The issue creation-to-closure interval was approximately seven days for #1–#4 and thirteen days for #5. The remaining open issues have been in the backlog for approximately thirteen days. These are elapsed issue-record intervals, not hours of active work. Exact cycle times are not reported because active-start timestamps from the project board have not been independently retrieved.
+
+The intended board state after Sprint 1 is seven Done, two Backlog, and no active development or review items. Verify this against the live [project board](https://github.com/users/eniskaandemir/projects/1).
+
+### Working policies for Sprint 2
+
+Retain Scrum with XP practices and add explicit flow policies. Proposed manual WIP limits are one item in In Progress and one in Review, with no new feature started while review or CI needs attention. These are working policies, not a claim that GitHub automatically enforces limits.
+
+- Backlog: ordered candidate stories; no active implementation.
+- Ready: acceptance criteria and dependencies are sufficiently clear.
+- In Progress: pull the highest-priority ready story when capacity is available.
+- Review: implementation and test evidence are available; check acceptance criteria and CI before merge.
+- Done: the Definition of Done is met and the change is merged.
+- Blocked: record the reason on the issue; if unresolved by the next lab, investigate or ask the instructor for help.
+
+### Retrospective
+
+- Keep: test-first development and CI. The status feature demonstrated an actual red–green–refactor sequence.
+- Impediment: individual working mode limits independent review and external feedback. The absence of a teammate is not represented as a completed peer review.
+- Improvement for Sprint 2: finish one active feature before starting another, and record its acceptance-criteria check, test result and CI link before moving it to Done.
+- Owner: the sole project contributor.
+- Success check: at Sprint 2 review, inspect board history for the proposed WIP limit and verify that 100% of completed feature issues have linked test and passing CI evidence. Record any exception and its cause. Compare whether review or CI waiting prevented completion.
+- Feedback follow-up: arrange a real walkthrough with a potential user and record their actual observations; reconsider backlog order if the feedback changes priorities.
+
+### Milestone status
+
+The technical increment, review evidence, provisional backlog refinement and retrospective action are recorded. Independent peer review and stakeholder feedback remain incomplete. Sprint 2 planning will use the revised backlog. Checkpoint 02 submission is a separate Moodle step.
