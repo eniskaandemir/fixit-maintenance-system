@@ -77,3 +77,27 @@ def get_request_details(request_id, user_id):
     if row is None or not can_view_request(user["role"], user_id, row["resident_id"]):
         return None
     return row
+
+
+STATUSES = ("New", "Assigned", "In Progress", "Resolved")
+
+
+def update_request_status(request_id, manager_id, status):
+    user = get_user_by_id(manager_id)
+    if user is None or not can_manage_requests(user["role"]):
+        raise PermissionError("Only managers can update request status.")
+    if status not in STATUSES:
+        raise ValueError("Choose a valid status.")
+
+    db = get_db()
+    result = db.execute(
+        """
+        UPDATE maintenance_requests
+        SET status = ?, updated_at = CURRENT_TIMESTAMP
+        WHERE id = ?
+        """,
+        (status, request_id),
+    )
+    if result.rowcount == 0:
+        raise LookupError("Maintenance request not found.")
+    db.commit()
