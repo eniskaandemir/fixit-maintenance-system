@@ -1,3 +1,5 @@
+from functools import wraps
+
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 
 from .auth import check_csrf, csrf_token
@@ -9,6 +11,18 @@ from .roles import can_create_request, can_manage_requests
 
 
 bp = Blueprint("maintenance", __name__, url_prefix="/requests")
+
+
+def manager_required(view):
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        if g.user is None:
+            return redirect(url_for("auth.login"))
+        if not can_manage_requests(g.user["role"]):
+            abort(403)
+        return view(*args, **kwargs)
+
+    return wrapped
 
 
 @bp.route("/new", methods=["GET", "POST"])
@@ -53,11 +67,8 @@ def my_requests():
 
 
 @bp.get("/manage")
+@manager_required
 def manager_requests():
-    if g.user is None:
-        return redirect(url_for("auth.login"))
-    if not can_manage_requests(g.user["role"]):
-        abort(403)
     return render_template("request_list.html", items=list_requests(g.user["id"]), manager=True)
 
 
@@ -75,12 +86,8 @@ def request_details(request_id):
 
 
 @bp.post("/<int:request_id>/status")
+@manager_required
 def change_status(request_id):
-    if g.user is None:
-        return redirect(url_for("auth.login"))
-    if not can_manage_requests(g.user["role"]):
-        abort(403)
-
     check_csrf()
     try:
         update_request_status(request_id, g.user["id"], request.form.get("status", ""))
