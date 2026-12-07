@@ -365,3 +365,37 @@ Stakeholder demonstration and feedback: pending a real session with a potential 
 ### Remaining work
 
 Status updates (#5), priority updates (#6) and filtering (#7) remain in the backlog. The full Sprint 1 review, retrospective and milestone record will be completed after the remaining Sprint 1 laboratory work. No stakeholder feedback or independent peer review is claimed.
+
+
+---
+
+## Lab 05 — Sprint 1 XP practice
+
+### Backlog continuation
+
+After the first vertical slice, the next backlog item selected was [#5 Update request status](https://github.com/eniskaandemir/fixit-maintenance-system/issues/5). It extends the existing resident-to-manager workflow: a manager can update a submitted request, and the resident can see the saved status. Priority and filtering remain separate backlog items.
+
+### XP practice log
+
+All three stages are recorded in [PR #15](https://github.com/eniskaandemir/fixit-maintenance-system/pull/15), with the original commits and CI history preserved.
+
+| Practice / stage | Concrete change | Test evidence |
+| --- | --- | --- |
+| Test-first development — Red | [Tests committed before implementation](https://github.com/eniskaandemir/fixit-maintenance-system/commit/13752210221a0118e746b7403997297907471b22). The new status-update route and manager form were absent. | [CI: 11 failed, 23 passed](https://github.com/eniskaandemir/fixit-maintenance-system/actions/runs/47872783565) |
+| Test-first development — Green | [Implementation commit](https://github.com/eniskaandemir/fixit-maintenance-system/commit/6c88a3996c47e8a8c8429457eaeb0638b10df64b) adds a manager-only form, valid-status checks, CSRF protection and a persistent SQLite update. | [CI: 34 passed](https://github.com/eniskaandemir/fixit-maintenance-system/actions/runs/47872994873) |
+| Refactoring | [Refactor commit](https://github.com/eniskaandemir/fixit-maintenance-system/commit/b743025d77723b2f5cb92203135394146f8e6603) extracts the repeated manager-route authorization check into the manager_required decorator. | [CI: 34 passed](https://github.com/eniskaandemir/fixit-maintenance-system/actions/runs/47873501326) |
+| Continuous integration | GitHub Actions ran the full suite for each stage. The expected failing run was retained and the feature was merged only after the refactor passed. | [Merged PR #15](https://github.com/eniskaandemir/fixit-maintenance-system/pull/15) |
+
+Test source: [tests/test_request_status.py](https://github.com/eniskaandemir/fixit-maintenance-system/blob/main/tests/test_request_status.py).
+
+### Review and learning
+
+Technical inspection covered behavior, design, tests and readability. The feature enforces the manager role, validates allowed status values, uses a parameterized database update and makes the saved status visible to the resident. Centralizing the repeated route check reduces duplication and gives future manager routes a reusable authorization mechanism. The unchanged passing tests provide evidence that the refactor preserved the tested behavior.
+
+The test-first sequence made the expected behavior and failure cases explicit before implementation. Continuous integration exposed the missing behavior and verified both implementation and refactoring. Passing tests do not establish that every deployment or usability scenario is covered.
+
+This project is currently individual. Reviewing a teammate's pull request and responding to teammate feedback could not be completed; technical inspection and automated tests are recorded instead, without claiming independent peer review.
+
+### Current outcome and remaining work
+
+Issue #5 is implemented and merged. Automated tests verify status persistence, resident visibility, invalid inputs, access restrictions, CSRF and missing requests. A manual browser check of the new feature is still pending. Issues #6 and #7 remain in the backlog. The full Sprint 1 review and retrospective will be completed after Lab 06.
