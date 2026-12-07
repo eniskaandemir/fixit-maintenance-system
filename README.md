@@ -88,8 +88,10 @@ Open http://127.0.0.1:5000/login and sign in with a locally created account. Res
 2. Check that the request appears in **My requests** with status New.
 3. Sign out, then sign in as a manager.
 4. Open **Manage requests**, select the submitted request, and inspect its details.
+5. Choose a status and select **Save status**.
+6. Sign out, sign in as the resident, and confirm the updated status in **My requests**.
 
-Residents can only see their own requests; managers can see all submitted requests. Status changes, priority changes and filtering are still planned.
+Residents can only see their own requests; managers can see all submitted requests and update their status. Priority changes and filtering are still planned.
 
 Tests:
 ```bash
